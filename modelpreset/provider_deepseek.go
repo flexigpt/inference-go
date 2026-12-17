@@ -25,18 +25,18 @@ const (
 
 	ModelNameDeepSeekR18BOllama spec.ModelName = "deepseek-r1:8b"
 
-	ModelNameOpenRouterDeepSeekFlashLatest spec.ModelName = "deepseek/deepseek-flash-latest"
 	ModelNameOpenRouterDeepSeekFlash411214 spec.ModelName = "deepseek/deepseek-v4.1-flash-1214"
-	ModelNameOpenRouterDeepSeekV4Flash     spec.ModelName = "deepseek/deepseek-v4-flash"
-	ModelNameOpenRouterDeepSeekV4Pro       spec.ModelName = "deepseek/deepseek-v4-pro"
+	ModelNameOpenRouterDeepSeekFlashLatest spec.ModelName = "~deepseek/deepseek-flash-latest"
+	ModelNameOpenRouterDeepSeekProLatest   spec.ModelName = "~deepseek/deepseek-pro-latest"
 )
 
 const (
 	DisplayNameDeepSeekR18B = "DeepSeek-R1 8B"
 
 	DisplayNameDeepSeekFlash       = "DeepSeek Flash"
-	DisplayNameDeepSeekFlashLatest = "DeepSeek Flash Latest"
 	DisplayNameDeepSeekFlash411214 = "DeepSeek V4.1 Flash 1214"
+	DisplayNameDeepSeekFlashLatest = "DeepSeek Flash Latest"
+	DisplayNameDeepSeekProLatest   = "DeepSeek Pro Latest"
 
 	DisplayNameDeepSeekV4Flash = "DeepSeek V4 Flash"
 	DisplayNameDeepSeekV4Pro   = "DeepSeek V4 Pro"
@@ -46,9 +46,10 @@ const (
 )
 
 const (
-	PresetDeepSeekFlash       = "deepseekFlash"
-	PresetDeepSeekFlashLatest = "deepseekFlashLatest"
-	PresetDeepSeekFlash411214 = "deepseekFlash411214"
+	PresetDeepSeekFlash       ModelPresetID = "deepseekFlash"
+	PresetDeepSeekFlashLatest ModelPresetID = "deepseekFlashLatest"
+	PresetDeepSeekFlash411214 ModelPresetID = "deepseekFlash411214"
+	PresetDeepSeekProLatest   ModelPresetID = "deepseekProLatest"
 
 	PresetDeepSeekR18B    ModelPresetID = "deepseekr18b"
 	PresetDeepSeekV4Flash ModelPresetID = "deepseekv4flash"

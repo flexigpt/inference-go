@@ -130,16 +130,16 @@ var modelOpenRouterDeepSeekFlashLatest = ModelPreset{
 	},
 }
 
-var modelOpenRouterDeepSeekV4Flash = ModelPreset{
-	ID:          PresetDeepSeekV4Flash,
-	Name:        ModelNameOpenRouterDeepSeekV4Flash,
-	DisplayName: DisplayNameDeepSeekV4Flash,
+var modelOpenRouterDeepSeekProLatest = ModelPreset{
+	ID:          PresetDeepSeekProLatest,
+	Name:        ModelNameOpenRouterDeepSeekProLatest,
+	DisplayName: DisplayNameDeepSeekProLatest,
 	ModelParam: spec.ModelParam{
-		Name:            ModelNameOpenRouterDeepSeekV4Flash,
+		Name:            ModelNameOpenRouterDeepSeekProLatest,
 		Stream:          true,
-		MaxPromptLength: 1000000,
-		MaxOutputLength: 100000,
-		Temperature:     nil,
+		MaxPromptLength: 1048576,
+		MaxOutputLength: 384000,
+		Temperature:     new(1.0),
 		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
 		SystemPrompt:    "",
 		Timeout:         1800,
@@ -360,65 +360,6 @@ var modelOpenRouterZAIGLM52 = ModelPreset{
 				spec.ToolPolicyModeNone,
 			},
 			SupportsParallelToolCalls: new(true),
-			MaxForcedTools:            new(1),
-			SupportedClientToolOutputFormats: []spec.ToolOutputFormatKind{
-				spec.ToolOutputFormatKindString,
-				spec.ToolOutputFormatKindContentItemList,
-			},
-		},
-	},
-}
-
-var modelOpenRouterDeepSeekV4Pro = ModelPreset{
-	ID:          PresetDeepSeekV4Pro,
-	Name:        ModelNameOpenRouterDeepSeekV4Pro,
-	DisplayName: DisplayNameDeepSeekV4Pro,
-	ModelParam: spec.ModelParam{
-		Name:            ModelNameOpenRouterDeepSeekV4Pro,
-		Stream:          true,
-		MaxPromptLength: 1048576,
-		MaxOutputLength: 384000,
-		Temperature:     new(1.0),
-		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
-		SystemPrompt:    "",
-		Timeout:         1800,
-	},
-	CapabilitiesOverride: &capabilityoverride.ModelCapabilitiesOverride{
-		ModalitiesIn: []spec.Modality{
-			spec.ModalityTextIn,
-		},
-		ModalitiesOut: []spec.Modality{
-			spec.ModalityTextOut,
-		},
-		ReasoningCapabilities: &capabilityoverride.ReasoningCapabilitiesOverride{
-			TemperatureDisallowedWhenEnabled: new(false),
-			SupportedReasoningTypes: []spec.ReasoningType{
-				spec.ReasoningTypeSingleWithLevels,
-			},
-			SupportedReasoningLevels: []spec.ReasoningLevel{
-				spec.ReasoningLevelHigh,
-				spec.ReasoningLevelXHigh,
-			},
-			SupportsSummaryStyle: new(true),
-		},
-		OutputCapabilities: &capabilityoverride.OutputCapabilitiesOverride{
-			SupportedOutputFormats: []spec.OutputFormatKind{
-				spec.OutputFormatKindText,
-				spec.OutputFormatKindJSONSchema,
-			},
-			SupportsVerbosity: new(false),
-		},
-		ToolCapabilities: &capabilityoverride.ToolCapabilitiesOverride{
-			SupportedToolTypes: []spec.ToolType{
-				spec.ToolTypeFunction,
-			},
-			SupportedToolPolicyModes: []spec.ToolPolicyMode{
-				spec.ToolPolicyModeAuto,
-				spec.ToolPolicyModeAny,
-				spec.ToolPolicyModeTool,
-				spec.ToolPolicyModeNone,
-			},
-			SupportsParallelToolCalls: new(false),
 			MaxForcedTools:            new(1),
 			SupportedClientToolOutputFormats: []spec.ToolOutputFormatKind{
 				spec.ToolOutputFormatKindString,
@@ -1345,11 +1286,10 @@ var providerOpenRouter = ProviderPreset{
 	ModelPresets: map[ModelPresetID]ModelPreset{
 		PresetDeepSeekFlashLatest:  modelOpenRouterDeepSeekFlashLatest,
 		PresetDeepSeekFlash411214:  modelOpenRouterDeepSeekFlash411214,
-		PresetDeepSeekV4Flash:      modelOpenRouterDeepSeekV4Flash,
+		PresetDeepSeekProLatest:    modelOpenRouterDeepSeekProLatest,
 		PresetTencentHy3Preview:    modelOpenRouterTencentHy3Preview,
 		PresetMiniMaxM3:            modelOpenRouterMiniMaxM3,
 		PresetZAIGLM52:             modelOpenRouterZAIGLM52,
-		PresetDeepSeekV4Pro:        modelOpenRouterDeepSeekV4Pro,
 		PresetStep37Flash:          modelOpenRouterStep37Flash,
 		PresetNemotron3UltraFree:   modelOpenRouterNemotron3UltraFree,
 		PresetPoolsideLagunaM1Free: modelOpenRouterPoolsideLagunaM1Free,
