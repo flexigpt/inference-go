@@ -17,7 +17,7 @@ func TestCatalogModelMembershipIsExhaustive(t *testing.T) {
 	expected := map[spec.ProviderName]string{
 		ProviderAnthropic: "fable5 fable51 opus55 opus5 opus48 opus47 opus46 opus45 opus41 " +
 			"sonnet55 sonnet5 sonnet46 sonnet45 sonnet4 haiku55 haiku45",
-		ProviderDeepSeek: "deepseekv4flash deepseekv4pro",
+		ProviderDeepSeek: "deepseekFlash deepseekv4flash deepseekv4pro",
 		ProviderGoogleGemini: "gemini38Flash gemini37Flash gemini36Flash gemini35Flash " +
 			"gemini35FlashLite gemini3Flash gemini31Pro gemini31FlashLite gemini25Flash gemini25FlashLite",
 		ProviderGoogleGeminiInteractions: "gemini4Neon gemini4Carbon gemini4Hydrogen gemini4Argon",
@@ -45,7 +45,7 @@ func TestCatalogModelMembershipIsExhaustive(t *testing.T) {
 		ProviderOpenAIChat: "gpt41 gpt41Mini gpt4o gpt4oMini",
 		ProviderOpenAIResponses: "gpt63Astra gpt62Astra gpt62Sol gpt61Sol gpt61Terra gpt6Astra gpt6Sol gpt6Luna gpt56Sol gpt56Terra gpt56Luna gpt55 gpt54 " +
 			"gpt54Mini gpt54Nano gpt53Codex gpt52 gpt52Codex gpt51 gpt51Codex gpt51CodexMax gpt5Mini",
-		ProviderOpenRouter: "deepseekv4flash deepseekv4pro tencentHy3Preview step37Flash minimaxM3 minimaxm27 minimaxm25free " +
+		ProviderOpenRouter: "deepseekFlashLatest deepseekFlash411214 deepseekv4flash deepseekv4pro tencentHy3Preview step37Flash minimaxM3 minimaxm27 minimaxm25free " +
 			"nvidiaNemotron3SuperFree nvidiaNemotron3UltraFree poolsideLagunaM1Free xiaomiMiMoV26Pro xiaomiMiMoV26Flash xiaomiMiMoV25Pro xiaomiMiMoV25 " +
 			"kimiK27Code kimiK26 qwen37Max qwen37Plus zaiglm52 zaiglm51",
 		ProviderQwen: "qwen38Max qwen3824tA95B qwen3827B qwen37Max qwen37Max20260608 " +

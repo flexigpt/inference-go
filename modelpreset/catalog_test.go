@@ -114,6 +114,7 @@ func TestNewProviderModelMembership(t *testing.T) {
 		{
 			name: ProviderDeepSeek,
 			modelIDs: []ModelPresetID{
+				PresetDeepSeekFlash,
 				PresetDeepSeekV4Flash,
 				PresetDeepSeekV4Pro,
 			},

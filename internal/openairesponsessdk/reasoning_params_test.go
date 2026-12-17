@@ -1,6 +1,7 @@
 package openairesponsessdk
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -100,11 +101,13 @@ func TestOpenAIResponsesReasoningRequestParameters(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewOpenAIResponsesAPI: %v", err)
 	}
-	if err := api.InitLLM(t.Context()); err != nil {
+
+	ctx := context.WithValue(t.Context(), isTesting, true)
+	if err := api.InitLLM(ctx); err != nil {
 		t.Fatalf("InitLLM: %v", err)
 	}
 	t.Cleanup(func() {
-		_ = api.DeInitLLM(t.Context())
+		_ = api.DeInitLLM(ctx)
 	})
 
 	for _, tc := range tests {
@@ -152,7 +155,7 @@ func TestOpenAIResponsesReasoningCapabilities(t *testing.T) {
 
 func openAIResponsesReasoningTestRequest(
 	summaryStyle *spec.ReasoningSummaryStyle,
-	context *spec.ReasoningContext,
+	ctx *spec.ReasoningContext,
 	mode *spec.ReasoningMode,
 ) *spec.FetchCompletionRequest {
 	return &spec.FetchCompletionRequest{
@@ -162,7 +165,7 @@ func openAIResponsesReasoningTestRequest(
 				Type:         spec.ReasoningTypeSingleWithLevels,
 				Level:        spec.ReasoningLevelLow,
 				SummaryStyle: summaryStyle,
-				Context:      context,
+				Context:      ctx,
 				Mode:         mode,
 			},
 		},

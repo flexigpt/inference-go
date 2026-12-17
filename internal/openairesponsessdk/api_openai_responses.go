@@ -20,6 +20,10 @@ import (
 	"github.com/flexigpt/inference-go/spec"
 )
 
+type contextKey string
+
+const isTesting contextKey = "isTesting"
+
 // OpenAIResponsesAPI struct that implements the CompletionProvider interface.
 type OpenAIResponsesAPI struct {
 	ProviderParam *spec.ProviderParam
@@ -42,6 +46,11 @@ func NewOpenAIResponsesAPI(
 }
 
 func (api *OpenAIResponsesAPI) InitLLM(ctx context.Context) error {
+	isTest := false
+	if value, ok := ctx.Value(isTesting).(bool); ok {
+		isTest = value
+	}
+
 	api.mu.Lock()
 	defer api.mu.Unlock()
 	if api.ProviderParam == nil {
@@ -97,6 +106,9 @@ func (api *OpenAIResponsesAPI) InitLLM(ctx context.Context) error {
 		}
 	}
 
+	if isTest {
+		opts = append(opts, option.WithUnsafeAllowHTTP())
+	}
 	c := openai.NewClient(opts...)
 	api.client = &c
 	logutil.Info(

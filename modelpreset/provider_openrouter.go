@@ -12,6 +12,124 @@ const (
 	DisplayNameProviderOpenRouter = "OpenRouter"
 )
 
+var modelOpenRouterDeepSeekFlash411214 = ModelPreset{
+	ID:          PresetDeepSeekFlash411214,
+	Name:        ModelNameOpenRouterDeepSeekFlash411214,
+	DisplayName: DisplayNameDeepSeekFlash411214,
+	ModelParam: spec.ModelParam{
+		Name:            ModelNameOpenRouterDeepSeekFlash411214,
+		Stream:          true,
+		MaxPromptLength: 1000000,
+		MaxOutputLength: 300000,
+		Temperature:     nil,
+		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
+		SystemPrompt:    "",
+		Timeout:         1800,
+	},
+	CapabilitiesOverride: &capabilityoverride.ModelCapabilitiesOverride{
+		ModalitiesIn: []spec.Modality{
+			spec.ModalityTextIn,
+		},
+		ModalitiesOut: []spec.Modality{
+			spec.ModalityTextOut,
+		},
+		ReasoningCapabilities: &capabilityoverride.ReasoningCapabilitiesOverride{
+			TemperatureDisallowedWhenEnabled: new(false),
+			SupportedReasoningTypes: []spec.ReasoningType{
+				spec.ReasoningTypeSingleWithLevels,
+			},
+			SupportedReasoningLevels: []spec.ReasoningLevel{
+				spec.ReasoningLevelHigh,
+				spec.ReasoningLevelXHigh,
+			},
+			SupportsSummaryStyle: new(true),
+		},
+		OutputCapabilities: &capabilityoverride.OutputCapabilitiesOverride{
+			SupportedOutputFormats: []spec.OutputFormatKind{
+				spec.OutputFormatKindText,
+				spec.OutputFormatKindJSONSchema,
+			},
+			SupportsVerbosity: new(false),
+		},
+		ToolCapabilities: &capabilityoverride.ToolCapabilitiesOverride{
+			SupportedToolTypes: []spec.ToolType{
+				spec.ToolTypeFunction,
+			},
+			SupportedToolPolicyModes: []spec.ToolPolicyMode{
+				spec.ToolPolicyModeAuto,
+				spec.ToolPolicyModeAny,
+				spec.ToolPolicyModeTool,
+				spec.ToolPolicyModeNone,
+			},
+			SupportsParallelToolCalls: new(false),
+			MaxForcedTools:            new(1),
+			SupportedClientToolOutputFormats: []spec.ToolOutputFormatKind{
+				spec.ToolOutputFormatKindString,
+				spec.ToolOutputFormatKindContentItemList,
+			},
+		},
+	},
+}
+
+var modelOpenRouterDeepSeekFlashLatest = ModelPreset{
+	ID:          PresetDeepSeekFlashLatest,
+	Name:        ModelNameOpenRouterDeepSeekFlashLatest,
+	DisplayName: DisplayNameDeepSeekFlashLatest,
+	ModelParam: spec.ModelParam{
+		Name:            ModelNameOpenRouterDeepSeekFlashLatest,
+		Stream:          true,
+		MaxPromptLength: 1000000,
+		MaxOutputLength: 300000,
+		Temperature:     nil,
+		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
+		SystemPrompt:    "",
+		Timeout:         1800,
+	},
+	CapabilitiesOverride: &capabilityoverride.ModelCapabilitiesOverride{
+		ModalitiesIn: []spec.Modality{
+			spec.ModalityTextIn,
+		},
+		ModalitiesOut: []spec.Modality{
+			spec.ModalityTextOut,
+		},
+		ReasoningCapabilities: &capabilityoverride.ReasoningCapabilitiesOverride{
+			TemperatureDisallowedWhenEnabled: new(false),
+			SupportedReasoningTypes: []spec.ReasoningType{
+				spec.ReasoningTypeSingleWithLevels,
+			},
+			SupportedReasoningLevels: []spec.ReasoningLevel{
+				spec.ReasoningLevelHigh,
+				spec.ReasoningLevelXHigh,
+			},
+			SupportsSummaryStyle: new(true),
+		},
+		OutputCapabilities: &capabilityoverride.OutputCapabilitiesOverride{
+			SupportedOutputFormats: []spec.OutputFormatKind{
+				spec.OutputFormatKindText,
+				spec.OutputFormatKindJSONSchema,
+			},
+			SupportsVerbosity: new(false),
+		},
+		ToolCapabilities: &capabilityoverride.ToolCapabilitiesOverride{
+			SupportedToolTypes: []spec.ToolType{
+				spec.ToolTypeFunction,
+			},
+			SupportedToolPolicyModes: []spec.ToolPolicyMode{
+				spec.ToolPolicyModeAuto,
+				spec.ToolPolicyModeAny,
+				spec.ToolPolicyModeTool,
+				spec.ToolPolicyModeNone,
+			},
+			SupportsParallelToolCalls: new(false),
+			MaxForcedTools:            new(1),
+			SupportedClientToolOutputFormats: []spec.ToolOutputFormatKind{
+				spec.ToolOutputFormatKindString,
+				spec.ToolOutputFormatKindContentItemList,
+			},
+		},
+	},
+}
+
 var modelOpenRouterDeepSeekV4Flash = ModelPreset{
 	ID:          PresetDeepSeekV4Flash,
 	Name:        ModelNameOpenRouterDeepSeekV4Flash,
@@ -19,8 +137,8 @@ var modelOpenRouterDeepSeekV4Flash = ModelPreset{
 	ModelParam: spec.ModelParam{
 		Name:            ModelNameOpenRouterDeepSeekV4Flash,
 		Stream:          true,
-		MaxPromptLength: 1048575,
-		MaxOutputLength: 1048575,
+		MaxPromptLength: 1000000,
+		MaxOutputLength: 100000,
 		Temperature:     nil,
 		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
 		SystemPrompt:    "",
@@ -1225,6 +1343,8 @@ var providerOpenRouter = ProviderPreset{
 		},
 	},
 	ModelPresets: map[ModelPresetID]ModelPreset{
+		PresetDeepSeekFlashLatest:  modelOpenRouterDeepSeekFlashLatest,
+		PresetDeepSeekFlash411214:  modelOpenRouterDeepSeekFlash411214,
 		PresetDeepSeekV4Flash:      modelOpenRouterDeepSeekV4Flash,
 		PresetTencentHy3Preview:    modelOpenRouterTencentHy3Preview,
 		PresetMiniMaxM3:            modelOpenRouterMiniMaxM3,

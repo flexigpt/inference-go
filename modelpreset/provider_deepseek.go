@@ -13,6 +13,7 @@ const (
 )
 
 const (
+	ModelNameDeepSeekFlash   spec.ModelName = "deepseek-flash"
 	ModelNameDeepSeekV4Flash spec.ModelName = "deepseek-v4-flash"
 	ModelNameDeepSeekV4Pro   spec.ModelName = "deepseek-v4-pro"
 
@@ -24,12 +25,19 @@ const (
 
 	ModelNameDeepSeekR18BOllama spec.ModelName = "deepseek-r1:8b"
 
-	ModelNameOpenRouterDeepSeekV4Flash spec.ModelName = "deepseek/deepseek-v4-flash"
-	ModelNameOpenRouterDeepSeekV4Pro   spec.ModelName = "deepseek/deepseek-v4-pro"
+	ModelNameOpenRouterDeepSeekFlashLatest spec.ModelName = "deepseek/deepseek-flash-latest:floor"
+	ModelNameOpenRouterDeepSeekFlash411214 spec.ModelName = "deepseek/deepseek/deepseek-v4.1-flash-1214:floor"
+	ModelNameOpenRouterDeepSeekV4Flash     spec.ModelName = "deepseek/deepseek-v4-flash:floor"
+	ModelNameOpenRouterDeepSeekV4Pro       spec.ModelName = "deepseek/deepseek-v4-pro:floor"
 )
 
 const (
-	DisplayNameDeepSeekR18B    = "DeepSeek-R1 8B"
+	DisplayNameDeepSeekR18B = "DeepSeek-R1 8B"
+
+	DisplayNameDeepSeekFlash       = "DeepSeek Flash"
+	DisplayNameDeepSeekFlashLatest = "DeepSeek Flash Latest"
+	DisplayNameDeepSeekFlash411214 = "DeepSeek V4.1 Flash 1214"
+
 	DisplayNameDeepSeekV4Flash = "DeepSeek V4 Flash"
 	DisplayNameDeepSeekV4Pro   = "DeepSeek V4 Pro"
 
@@ -38,6 +46,10 @@ const (
 )
 
 const (
+	PresetDeepSeekFlash       = "deepseekFlash"
+	PresetDeepSeekFlashLatest = "deepseekFlashLatest"
+	PresetDeepSeekFlash411214 = "deepseekFlash411214"
+
 	PresetDeepSeekR18B    ModelPresetID = "deepseekr18b"
 	PresetDeepSeekV4Flash ModelPresetID = "deepseekv4flash"
 	PresetDeepSeekV4Pro   ModelPresetID = "deepseekv4pro"
@@ -45,6 +57,22 @@ const (
 	PresetDeepSeekV4FlashFireworksAI ModelPresetID = "deepseekv4flashFireworksAI"
 	PresetDeepSeekV4ProFireworksAI   ModelPresetID = "deepseekv4proFireworksAI"
 )
+
+var modelDeepSeekFlash = ModelPreset{
+	ID:          PresetDeepSeekFlash,
+	Name:        ModelNameDeepSeekFlash,
+	DisplayName: DisplayNameDeepSeekFlash,
+	ModelParam: spec.ModelParam{
+		Name:            ModelNameDeepSeekFlash,
+		Stream:          true,
+		MaxPromptLength: 1000000,
+		MaxOutputLength: 384000,
+		Temperature:     nil,
+		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
+		SystemPrompt:    "",
+		Timeout:         1800,
+	},
+}
 
 var modelDeepSeekV4Flash = ModelPreset{
 	ID:          PresetDeepSeekV4Flash,
@@ -148,6 +176,7 @@ var providerDeepSeek = ProviderPreset{
 		},
 	},
 	ModelPresets: map[ModelPresetID]ModelPreset{
+		PresetDeepSeekFlash:   modelDeepSeekFlash,
 		PresetDeepSeekV4Flash: modelDeepSeekV4Flash,
 		PresetDeepSeekV4Pro:   modelDeepSeekV4Pro,
 	},

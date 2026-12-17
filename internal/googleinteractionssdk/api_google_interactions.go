@@ -318,7 +318,7 @@ func (api *GoogleInteractionsAPI) doNonStreaming(
 	result, sdkErr := client.Interactions.Create(
 		ctx,
 		request,
-		operations.WithAutomaticContinuation(false),
+		operations.WithAutomaticContinuation(true),
 	)
 
 	var interaction *interactions.Interaction
