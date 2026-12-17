@@ -35,7 +35,7 @@ func TestCatalogModelMembershipIsExhaustive(t *testing.T) {
 		ProviderLMStudio: "gemma426ba4b gptoss20b qwen3635ba3b qwen3627b deepseekr18b " +
 			"qwen3vl30b ministral314b qwen3coder30ba3b glm47flash30ba3b devstral224b",
 		ProviderLlamaCPP: "llama4Behemoth llama4Maverick llama4Scout qwen3635ba3b",
-		ProviderMeta:     "museSpark13 museSpark13Contributor museSpark12 museSpark12Contributor museSpark11",
+		ProviderMeta:     "museWonder10 museEmber11 museEmber10 museSpark13 museSpark13Contributor museSpark12 museSpark12Contributor museSpark11",
 		ProviderMiniMax: "minimaxm2 minimaxm21 minimaxm21Highspeed minimaxm25 minimaxm25Highspeed " +
 			"minimaxm27 minimaxm27Highspeed minimaxM3",
 		ProviderMistral:  "mistralMedium35 mistralSmall4 mistralLarge3 devstral2",
@@ -43,7 +43,7 @@ func TestCatalogModelMembershipIsExhaustive(t *testing.T) {
 		ProviderOllama: "gemma426b gemma4e4b gptoss20b qwen3635b qwen3627b deepseekr18b " +
 			"qwen3vl30b ministral314b qwen3coder30b phi4reasoning14b",
 		ProviderOpenAIChat: "gpt41 gpt41Mini gpt4o gpt4oMini",
-		ProviderOpenAIResponses: "gpt62Astra gpt62Sol gpt61Sol gpt61Terra gpt6Astra gpt6Sol gpt6Luna gpt56Sol gpt56Terra gpt56Luna gpt55 gpt54 " +
+		ProviderOpenAIResponses: "gpt63Astra gpt62Astra gpt62Sol gpt61Sol gpt61Terra gpt6Astra gpt6Sol gpt6Luna gpt56Sol gpt56Terra gpt56Luna gpt55 gpt54 " +
 			"gpt54Mini gpt54Nano gpt53Codex gpt52 gpt52Codex gpt51 gpt51Codex gpt51CodexMax gpt5Mini",
 		ProviderOpenRouter: "deepseekv4flash deepseekv4pro tencentHy3Preview step37Flash minimaxM3 minimaxm27 minimaxm25free " +
 			"nvidiaNemotron3SuperFree nvidiaNemotron3UltraFree poolsideLagunaM1Free xiaomiMiMoV26Pro xiaomiMiMoV26Flash xiaomiMiMoV25Pro xiaomiMiMoV25 " +

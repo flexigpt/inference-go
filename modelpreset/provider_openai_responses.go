@@ -13,6 +13,7 @@ const (
 )
 
 const (
+	ModelNameGPT63Astra    spec.ModelName = "gpt-6.3-astra"
 	ModelNameGPT62Astra    spec.ModelName = "gpt-6.2-astra"
 	ModelNameGPT62Sol      spec.ModelName = "gpt-6.2-sol"
 	ModelNameGPT61Sol      spec.ModelName = "gpt-6.1-sol"
@@ -50,6 +51,7 @@ const (
 )
 
 const (
+	DisplayNameGPT63Astra    = "GPT 6.3 Astra"
 	DisplayNameGPT62Astra    = "GPT 6.2 Astra"
 	DisplayNameGPT62Sol      = "GPT 6.2 Sol"
 	DisplayNameGPT61Sol      = "GPT 6.1 Sol"
@@ -85,6 +87,7 @@ const (
 )
 
 const (
+	PresetGPT63Astra    ModelPresetID = "gpt63Astra"
 	PresetGPT62Astra    ModelPresetID = "gpt62Astra"
 	PresetGPT62Sol      ModelPresetID = "gpt62Sol"
 	PresetGPT61Sol      ModelPresetID = "gpt61Sol"
@@ -118,6 +121,29 @@ const (
 	PresetGPTOSS120BFireworksAI ModelPresetID = "gptoss120bFireworksAI"
 	PresetGPTOSS20BFireworksAI  ModelPresetID = "gptoss20bFireworksAI"
 )
+
+var modelOpenAIResponsesGPT63Astra = ModelPreset{
+	ID:          PresetGPT63Astra,
+	Name:        ModelNameGPT63Astra,
+	DisplayName: DisplayNameGPT63Astra,
+	ModelParam: spec.ModelParam{
+		Name:            ModelNameGPT63Astra,
+		Stream:          true,
+		MaxPromptLength: 1000000,
+		MaxOutputLength: 128000,
+		Temperature:     new(1.0),
+		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
+		SystemPrompt:    "",
+		Timeout:         1800,
+	},
+	CapabilitiesOverride: levelReasoningOverride([]spec.ReasoningLevel{
+		spec.ReasoningLevelLow,
+		spec.ReasoningLevelMedium,
+		spec.ReasoningLevelHigh,
+		spec.ReasoningLevelXHigh,
+		spec.ReasoningLevelMax,
+	}),
+}
 
 var modelOpenAIResponsesGPT62Astra = ModelPreset{
 	ID:          PresetGPT62Astra,
@@ -669,6 +695,7 @@ var providerOpenAIResponses = ProviderPreset{
 		},
 	},
 	ModelPresets: map[ModelPresetID]ModelPreset{
+		PresetGPT63Astra:    modelOpenAIResponsesGPT63Astra,
 		PresetGPT62Astra:    modelOpenAIResponsesGPT62Astra,
 		PresetGPT62Sol:      modelOpenAIResponsesGPT62Sol,
 		PresetGPT61Sol:      modelOpenAIResponsesGPT61Sol,

@@ -13,6 +13,11 @@ const (
 )
 
 const (
+	ModelNameMuseWonder10 spec.ModelName = "muse-wonder-1.0"
+
+	ModelNameMuseEmber11 spec.ModelName = "muse-ember-1.1"
+	ModelNameMuseEmber10 spec.ModelName = "muse-ember-1.0"
+
 	ModelNameMuseSpark13            spec.ModelName = "muse-spark-1.3"
 	ModelNameMuseSpark13Contributor spec.ModelName = "muse-spark-1.3-contributor"
 	ModelNameMuseSpark12            spec.ModelName = "muse-spark-1.2"
@@ -25,6 +30,11 @@ const (
 )
 
 const (
+	DisplayNameMuseWonder10 = "Muse Wonder 1.0"
+
+	DisplayNameMuseEmber11 = "Muse Ember 1.1"
+	DisplayNameMuseEmber10 = "Muse Ember 1.0"
+
 	DisplayNameMuseSpark13            = "Muse Spark 1.3"
 	DisplayNameMuseSpark13Contributor = "Muse Spark 1.3 Contributor"
 	DisplayNameMuseSpark12            = "Muse Spark 1.2"
@@ -37,6 +47,11 @@ const (
 )
 
 const (
+	PresetMuseWonder10 ModelPresetID = "museWonder10"
+
+	PresetMuseEmber11 ModelPresetID = "museEmber11"
+	PresetMuseEmber10 ModelPresetID = "museEmber10"
+
 	PresetMuseSpark13            ModelPresetID = "museSpark13"
 	PresetMuseSpark13Contributor ModelPresetID = "museSpark13Contributor"
 	PresetMuseSpark12            ModelPresetID = "museSpark12"
@@ -47,6 +62,78 @@ const (
 	PresetLlama4Maverick ModelPresetID = "llama4Maverick"
 	PresetLlama4Scout    ModelPresetID = "llama4Scout"
 )
+
+var modelMetaMuseWonder10 = ModelPreset{
+	ID:          PresetMuseWonder10,
+	Name:        ModelNameMuseWonder10,
+	DisplayName: DisplayNameMuseWonder10,
+	ModelParam: spec.ModelParam{
+		Name:            ModelNameMuseWonder10,
+		Stream:          true,
+		MaxPromptLength: 1000000,
+		MaxOutputLength: 131072,
+		Temperature:     nil,
+		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
+		SystemPrompt:    "",
+		Timeout:         1800,
+	},
+	CapabilitiesOverride: levelReasoningOverride([]spec.ReasoningLevel{
+		spec.ReasoningLevelMinimal,
+		spec.ReasoningLevelLow,
+		spec.ReasoningLevelMedium,
+		spec.ReasoningLevelHigh,
+		spec.ReasoningLevelXHigh,
+		spec.ReasoningLevelMax,
+	}),
+}
+
+var modelMetaMuseEmber11 = ModelPreset{
+	ID:          PresetMuseEmber11,
+	Name:        ModelNameMuseEmber11,
+	DisplayName: DisplayNameMuseEmber11,
+	ModelParam: spec.ModelParam{
+		Name:            ModelNameMuseEmber11,
+		Stream:          true,
+		MaxPromptLength: 1000000,
+		MaxOutputLength: 500000,
+		Temperature:     nil,
+		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
+		SystemPrompt:    "",
+		Timeout:         1800,
+	},
+	CapabilitiesOverride: levelReasoningOverride([]spec.ReasoningLevel{
+		spec.ReasoningLevelMinimal,
+		spec.ReasoningLevelLow,
+		spec.ReasoningLevelMedium,
+		spec.ReasoningLevelHigh,
+		spec.ReasoningLevelXHigh,
+		spec.ReasoningLevelMax,
+	}),
+}
+
+var modelMetaMuseEmber10 = ModelPreset{
+	ID:          PresetMuseEmber10,
+	Name:        ModelNameMuseEmber10,
+	DisplayName: DisplayNameMuseEmber10,
+	ModelParam: spec.ModelParam{
+		Name:            ModelNameMuseEmber10,
+		Stream:          true,
+		MaxPromptLength: 1000000,
+		MaxOutputLength: 500000,
+		Temperature:     nil,
+		Reasoning:       reasoningSingle(spec.ReasoningLevelHigh),
+		SystemPrompt:    "",
+		Timeout:         1800,
+	},
+	CapabilitiesOverride: levelReasoningOverride([]spec.ReasoningLevel{
+		spec.ReasoningLevelMinimal,
+		spec.ReasoningLevelLow,
+		spec.ReasoningLevelMedium,
+		spec.ReasoningLevelHigh,
+		spec.ReasoningLevelXHigh,
+		spec.ReasoningLevelMax,
+	}),
+}
 
 var modelMetaMuseSpark13 = ModelPreset{
 	ID:          PresetMuseSpark13,
@@ -242,6 +329,9 @@ var providerMeta = ProviderPreset{
 		},
 	},
 	ModelPresets: map[ModelPresetID]ModelPreset{
+		PresetMuseWonder10:           modelMetaMuseWonder10,
+		PresetMuseEmber11:            modelMetaMuseEmber11,
+		PresetMuseEmber10:            modelMetaMuseEmber10,
 		PresetMuseSpark13:            modelMetaMuseSpark13,
 		PresetMuseSpark13Contributor: modelMetaMuseSpark13Contributor,
 		PresetMuseSpark12:            modelMetaMuseSpark12,

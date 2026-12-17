@@ -121,6 +121,9 @@ func TestNewProviderModelMembership(t *testing.T) {
 		{
 			name: ProviderMeta,
 			modelIDs: []ModelPresetID{
+				PresetMuseWonder10,
+				PresetMuseEmber11,
+				PresetMuseEmber10,
 				PresetMuseSpark13,
 				PresetMuseSpark13Contributor,
 				PresetMuseSpark12,
