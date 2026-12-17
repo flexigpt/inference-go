@@ -4,7 +4,7 @@ import (
 	"strings"
 
 	"github.com/flexigpt/inference-go/spec"
-	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v4"
 )
 
 func applyOpenAIChatCacheControl(
