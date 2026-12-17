@@ -25,10 +25,10 @@ const (
 
 	ModelNameDeepSeekR18BOllama spec.ModelName = "deepseek-r1:8b"
 
-	ModelNameOpenRouterDeepSeekFlashLatest spec.ModelName = "deepseek/deepseek-flash-latest:floor"
-	ModelNameOpenRouterDeepSeekFlash411214 spec.ModelName = "deepseek/deepseek/deepseek-v4.1-flash-1214:floor"
-	ModelNameOpenRouterDeepSeekV4Flash     spec.ModelName = "deepseek/deepseek-v4-flash:floor"
-	ModelNameOpenRouterDeepSeekV4Pro       spec.ModelName = "deepseek/deepseek-v4-pro:floor"
+	ModelNameOpenRouterDeepSeekFlashLatest spec.ModelName = "deepseek/deepseek-flash-latest"
+	ModelNameOpenRouterDeepSeekFlash411214 spec.ModelName = "deepseek/deepseek-v4.1-flash-1214"
+	ModelNameOpenRouterDeepSeekV4Flash     spec.ModelName = "deepseek/deepseek-v4-flash"
+	ModelNameOpenRouterDeepSeekV4Pro       spec.ModelName = "deepseek/deepseek-v4-pro"
 )
 
 const (
