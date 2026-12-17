@@ -229,6 +229,14 @@ func (api *GoogleInteractionsAPI) FetchCompletion(
 		return nil, err
 	}
 
+	continuationFingerprint := sdkutil.BuildReasoningContinuationFingerprint(
+		&providerInfo,
+	)
+	req.Inputs = sdkutil.FilterReasoningInputsByContinuationFingerprint(
+		req.Inputs,
+		continuationFingerprint,
+	)
+
 	req.Inputs = sanitizeGoogleInteractionsReasoningInputs(req.Inputs)
 	useStream := req.ModelParam.Stream && opts != nil && opts.StreamHandler != nil
 
@@ -286,10 +294,15 @@ func (api *GoogleInteractionsAPI) FetchCompletion(
 		)
 	}
 
-	if response != nil && len(warnings) > 0 {
-		response.Warnings = append(response.Warnings, warnings...)
+	if response != nil {
+		sdkutil.StampReasoningContinuationFingerprint(
+			response,
+			continuationFingerprint,
+		)
+		if len(warnings) > 0 {
+			response.Warnings = append(response.Warnings, warnings...)
+		}
 	}
-
 	if span != nil {
 		end := spec.CompletionSpanEnd{
 			ProviderResponse: raw,

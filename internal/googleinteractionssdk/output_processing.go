@@ -460,7 +460,11 @@ func usageFromGoogleInteraction(
 
 	input := googleInteractionsInt64(usage.TotalInputTokens)
 	cached := googleInteractionsInt64(usage.TotalCachedTokens)
-
+	if cached == 0 && len(usage.CachedTokensByModality) > 0 {
+		for _, item := range usage.CachedTokensByModality {
+			cached += googleInteractionsInt64(item.Tokens)
+		}
+	}
 	return &spec.Usage{
 		InputTokensTotal:    input,
 		InputTokensCached:   cached,
@@ -570,6 +574,16 @@ func googleInteractionsInt64(value any) int64 {
 		return int64(value)
 	case int64:
 		return value
+	case uint:
+		//nolint:gosec // Ok.
+		return int64(value)
+	case uint32:
+		return int64(value)
+	case uint64:
+		//nolint:gosec // Ok.
+		return int64(value)
+	case float64:
+		return int64(value)
 	case *int:
 		if value != nil {
 			return int64(*value)
@@ -581,6 +595,24 @@ func googleInteractionsInt64(value any) int64 {
 	case *int64:
 		if value != nil {
 			return *value
+		}
+	case *uint:
+		if value != nil {
+			//nolint:gosec // Ok.
+			return int64(*value)
+		}
+	case *uint32:
+		if value != nil {
+			return int64(*value)
+		}
+	case *uint64:
+		if value != nil {
+			//nolint:gosec // Ok.
+			return int64(*value)
+		}
+	case *float64:
+		if value != nil {
+			return int64(*value)
 		}
 	}
 	return 0

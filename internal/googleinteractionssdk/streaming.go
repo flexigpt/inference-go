@@ -157,7 +157,7 @@ func (api *GoogleInteractionsAPI) doStreaming(
 				toolChoiceNameMap,
 				webSearchChoiceID,
 			)
-			if interaction.Usage == nil && state.response != nil && state.usage != nil {
+			if state.response != nil && state.usage != nil {
 				state.response.Usage = state.responseUsage()
 			}
 			state.terminal = true
@@ -299,7 +299,10 @@ func (state *googleInteractionsStreamState) recordUsage(
 	if usage == nil {
 		return
 	}
-	state.usage = usageFromGoogleInteraction(usage)
+	state.usage = mergeGoogleInteractionsUsage(
+		state.usage,
+		usageFromGoogleInteraction(usage),
+	)
 }
 
 func (state *googleInteractionsStreamState) recordStep(
@@ -769,13 +772,11 @@ func appendGoogleInteractionsReasoningFallback(
 			continue
 		}
 
-		for _, summary := range reasoning.Summary {
-			if !slices.Contains(output.ReasoningMessage.Summary, summary) {
-				output.ReasoningMessage.Summary = append(
-					output.ReasoningMessage.Summary,
-					summary,
-				)
-			}
+		if len(output.ReasoningMessage.Summary) == 0 && len(reasoning.Summary) > 0 {
+			output.ReasoningMessage.Summary = append(
+				output.ReasoningMessage.Summary,
+				reasoning.Summary...,
+			)
 		}
 		return
 	}
@@ -894,7 +895,39 @@ func (state *googleInteractionsStreamState) responseStatus() spec.Status {
 
 func (state *googleInteractionsStreamState) responseUsage() *spec.Usage {
 	if state != nil && state.usage != nil {
-		return state.usage
+		usage := *state.usage
+		return &usage
 	}
 	return &spec.Usage{}
+}
+
+func mergeGoogleInteractionsUsage(
+	base *spec.Usage,
+	next *spec.Usage,
+) *spec.Usage {
+	if base == nil {
+		return next
+	}
+	if next == nil {
+		return base
+	}
+
+	merged := *base
+	if next.InputTokensTotal > 0 {
+		merged.InputTokensTotal = next.InputTokensTotal
+	}
+	if next.InputTokensCached > 0 {
+		merged.InputTokensCached = next.InputTokensCached
+	}
+	merged.InputTokensUncached = max(
+		merged.InputTokensTotal-merged.InputTokensCached,
+		0,
+	)
+	if next.OutputTokens > 0 {
+		merged.OutputTokens = next.OutputTokens
+	}
+	if next.ReasoningTokens > 0 {
+		merged.ReasoningTokens = next.ReasoningTokens
+	}
+	return &merged
 }
