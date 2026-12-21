@@ -34,13 +34,14 @@ var modelOpenRouterDeepSeekFlash411214 = ModelPreset{
 			spec.ModalityTextOut,
 		},
 		ReasoningCapabilities: &capabilityoverride.ReasoningCapabilitiesOverride{
-			TemperatureDisallowedWhenEnabled: new(false),
+			TemperatureDisallowedWhenEnabled: new(true),
 			SupportedReasoningTypes: []spec.ReasoningType{
 				spec.ReasoningTypeSingleWithLevels,
 			},
 			SupportedReasoningLevels: []spec.ReasoningLevel{
+				spec.ReasoningLevelLow,
 				spec.ReasoningLevelHigh,
-				spec.ReasoningLevelXHigh,
+				spec.ReasoningLevelMax,
 			},
 			SupportsSummaryStyle: new(true),
 		},
@@ -93,13 +94,14 @@ var modelOpenRouterDeepSeekFlashLatest = ModelPreset{
 			spec.ModalityTextOut,
 		},
 		ReasoningCapabilities: &capabilityoverride.ReasoningCapabilitiesOverride{
-			TemperatureDisallowedWhenEnabled: new(false),
+			TemperatureDisallowedWhenEnabled: new(true),
 			SupportedReasoningTypes: []spec.ReasoningType{
 				spec.ReasoningTypeSingleWithLevels,
 			},
 			SupportedReasoningLevels: []spec.ReasoningLevel{
+				spec.ReasoningLevelLow,
 				spec.ReasoningLevelHigh,
-				spec.ReasoningLevelXHigh,
+				spec.ReasoningLevelMax,
 			},
 			SupportsSummaryStyle: new(true),
 		},
@@ -157,8 +159,9 @@ var modelOpenRouterDeepSeekProLatest = ModelPreset{
 				spec.ReasoningTypeSingleWithLevels,
 			},
 			SupportedReasoningLevels: []spec.ReasoningLevel{
+				spec.ReasoningLevelLow,
 				spec.ReasoningLevelHigh,
-				spec.ReasoningLevelXHigh,
+				spec.ReasoningLevelMax,
 			},
 			SupportsSummaryStyle: new(true),
 		},
