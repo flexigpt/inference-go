@@ -1075,7 +1075,10 @@ func mapAnthropicStopReasonToStatus(stopReason anthropic.StopReason) spec.Status
 	switch stopReason {
 	case anthropic.StopReasonMaxTokens, anthropic.StopReasonModelContextWindowExceeded:
 		return spec.StatusIncomplete
-	case anthropic.StopReasonRefusal, anthropic.StopReasonPauseTurn, anthropic.StopReasonStopSequence:
+	case anthropic.StopReasonRefusal,
+		anthropic.StopReasonPauseTurn,
+		anthropic.StopReasonStopSequence,
+		anthropic.StopReasonSchemaEnforcementFailed:
 		return spec.StatusFailed
 	case anthropic.StopReasonEndTurn, anthropic.StopReasonToolUse:
 		return spec.StatusCompleted
